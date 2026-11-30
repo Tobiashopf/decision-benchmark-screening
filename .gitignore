@@ -1,6 +1,6 @@
-<<<<<<< HEAD
-﻿__pycache__/
+__pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .coverage
 htmlcov/
@@ -8,14 +8,6 @@ htmlcov/
 venv/
 dist/
 build/
-*.egg-info/
 .env
 .idea/
 .vscode/
-=======
-__pycache__/
-*.pyc
-.venv/
-
-.pytest_cache/
->>>>>>> origin/main
