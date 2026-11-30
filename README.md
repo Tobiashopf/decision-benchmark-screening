@@ -216,6 +216,14 @@ This repository was developed with substantial AI assistance (code and
 documentation). I directed the design, reviewed the code, and ran and checked
 the measurements.
 
+## Validation
+
+The automated test suite passed on 2026-11-30: **8 passed in 56.02 seconds**.
+The run used Python 3.13.17, pytest 9.2.0, and NumPy 2.5.5, against code
+commit `67f84d69725ae2238a1f0b8c17240750e1a25da3`. See the
+[validation record](results/validation_2026-11-30.md) for the command and setup.
+This test run does not repeat the 1,200-seed experiment described above.
+
 ## License
 
 MIT.
