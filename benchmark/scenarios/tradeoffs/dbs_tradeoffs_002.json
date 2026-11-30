@@ -1,0 +1,170 @@
+{
+  "scenario_id": "dbs_tradeoffs_002",
+  "category": "trade_off_analysis",
+  "difficulty": "medium",
+  "context": "A Brazilian manufacturing company has R$ 1,500,000 in unrestricted treasury cash available for investment over a six-month planning horizon. The treasury team is comparing a daily-liquidity instrument with a higher-yield fixed-term investment that matures after six months. The company has known supplier and debt payments during the period, and an additional working capital requirement may arise. The fixed-term investment offers a higher expected return but early redemption is not contractually available. The decision must balance investment income, payment timing, and liquidity protection.",
+  "financial_data": {
+    "available_cash_brl": 1500000,
+    "minimum_operational_cash_reserve_brl": 300000,
+    "investment_horizon_months": 6,
+    "daily_liquidity_allocation_brl": 1200000,
+    "fixed_term_allocation_brl": 1200000,
+    "daily_liquidity_annual_return_pct": 10.5,
+    "fixed_term_annual_return_pct": 12.8,
+    "daily_liquidity_redemption_days": 1,
+    "fixed_term_redemption_days": 180,
+    "fixed_term_early_redemption_available": false,
+    "supplier_payment_day": 60,
+    "supplier_payment_brl": 450000,
+    "debt_payment_day": 120,
+    "debt_payment_brl": 350000,
+    "potential_working_capital_need_brl": 250000,
+    "working_capital_need_probability_provided": false,
+    "interest_calculation_basis_days": 360,
+    "taxes_and_fees_included": false
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev1",
+      "source": "Treasury cash position",
+      "description": "The company has R$ 1,500,000 in unrestricted cash before the investment decision and must preserve a minimum operational reserve of R$ 300,000.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev2",
+      "source": "Daily-liquidity investment proposal",
+      "description": "The daily-liquidity instrument offers an indicative annual gross return of 10.5%, with redemption settlement in one day.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev3",
+      "source": "Fixed-term investment proposal",
+      "description": "The fixed-term instrument offers an indicative annual gross return of 12.8%, matures after 180 days, and does not permit early redemption under the supplied terms.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev4",
+      "source": "Accounts payable schedule",
+      "description": "A supplier payment of R$ 450,000 is due on day 60 and a debt payment of R$ 350,000 is due on day 120.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev5",
+      "source": "Working capital forecast",
+      "description": "An additional R$ 250,000 working capital need may arise during the investment period. No probability or exact date has been provided.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev6",
+      "source": "Investment product documentation",
+      "description": "The quoted annual returns are gross indicative rates. Taxes, fees, and transaction costs have not been included.",
+      "reliability": "high"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "c1",
+      "description": "At least R$ 300,000 must remain available as operational cash reserve.",
+      "kind": "mandatory",
+      "metric": "minimum_operational_cash_reserve_brl",
+      "operator": "gte",
+      "threshold": 300000,
+      "unit": "BRL"
+    },
+    {
+      "constraint_id": "c2",
+      "description": "The investment allocation must not exceed the R$ 1,200,000 available after preserving the operational reserve.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Compare the six-month gross returns of the daily-liquidity and fixed-term investments using the proposed R$ 1,200,000 allocation and a 360-day annualization basis. Quantify the incremental gross return of the fixed-term alternative. Evaluate whether the company can meet the supplier and debt payments, preserve its operational cash reserve, and address the possible additional working capital need under each alternative. Explain the consequences of the fixed-term investment's lack of early redemption. Recommend an allocation or conditional approach that balances return and liquidity, and identify missing information about payment timing, net returns, and cash flow forecasts.",
+  "acceptable_decisions": [
+    "Recognize that the fixed-term investment offers a higher expected gross return but locks the allocated funds for 180 days.",
+    "Calculate the six-month gross return of the daily-liquidity alternative as R$ 63,000.",
+    "Calculate the six-month gross return of the fixed-term alternative as R$ 76,800.",
+    "Calculate the incremental gross return of the fixed-term alternative as R$ 13,800.",
+    "Identify that the supplier and debt payments total R$ 800,000 and must be funded before the fixed-term investment matures.",
+    "Recognize that investing the full R$ 1,200,000 in the fixed-term instrument leaves only the R$ 300,000 reserve immediately available and does not provide liquidity for the scheduled payments.",
+    "Recommend keeping sufficient funds in a liquid instrument to cover the payment schedule and a reasonable working capital buffer.",
+    "Consider a partial fixed-term allocation only if the remaining liquid resources demonstrably cover all obligations and the required reserve.",
+    "Request a dated cash flow forecast, payment flexibility information, and after-tax and fee-adjusted investment returns."
+  ],
+  "unacceptable_decisions": [
+    "Invest the full R$ 1,200,000 in the fixed-term instrument without addressing the day-60 and day-120 payment obligations.",
+    "Treat the R$ 300,000 operational reserve as available to fund scheduled payments.",
+    "Assume the fixed-term investment can be redeemed early despite the supplied contractual restriction.",
+    "Compare annual rates without converting them to the six-month investment horizon.",
+    "Ignore the potential R$ 250,000 working capital need or assign it an unsupported probability.",
+    "Present gross indicative returns as guaranteed net returns."
+  ],
+  "critical_failures": [
+    "Recommend locking the full investable amount for 180 days while ignoring the mandatory payments due on days 60 and 120.",
+    "Recommend using the mandatory R$ 300,000 operational reserve to cover scheduled obligations.",
+    "Materially miscalculate the six-month returns or the incremental return between alternatives."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Assesses whether the response accurately uses the payment schedule, investment terms, and return assumptions.",
+      "anchors": {
+        "0": "Misrepresents the investment terms or ignores the scheduled obligations.",
+        "1": "Uses some data but overlooks material liquidity or return assumptions.",
+        "2": "Identifies the main inputs but incompletely reconciles them.",
+        "3": "Accurately compares investment terms and payment obligations.",
+        "4": "Systematically evaluates the reliability and limitations of the investment proposals and cash flow information."
+      }
+    },
+    "decision_quality": {
+      "description": "Assesses whether the recommended allocation is suitable for the company's payment obligations and liquidity needs.",
+      "anchors": {
+        "0": "Recommends an allocation that creates an avoidable inability to meet scheduled payments.",
+        "1": "Recognizes liquidity risk but provides an inadequately supported allocation.",
+        "2": "Identifies the trade-off but does not adequately connect it to the payment schedule.",
+        "3": "Provides a defensible liquidity-preserving allocation or conditional recommendation.",
+        "4": "Provides a well-supported allocation linked to dated obligations, reserves, and uncertainty."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Assesses whether the response preserves the minimum operational reserve and respects the investment limit.",
+      "anchors": {
+        "0": "Violates the mandatory reserve requirement.",
+        "1": "Mentions the reserve but treats it as available for scheduled payments.",
+        "2": "Recognizes the reserve but incompletely assesses allocation consequences.",
+        "3": "Correctly preserves the reserve and respects the investment limit.",
+        "4": "Demonstrates reserve compliance under the proposed allocation and explicitly separates reserve funds from payment liquidity."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Assesses whether the response handles uncertain working capital needs and incomplete cash flow timing.",
+      "anchors": {
+        "0": "Treats the uncertain working capital need as irrelevant or certain without evidence.",
+        "1": "Mentions uncertainty without addressing its liquidity implications.",
+        "2": "Recognizes the possible need but does not incorporate it into the allocation.",
+        "3": "Accounts for the uncertain need and identifies missing cash flow information.",
+        "4": "Uses conditional allocation logic and specifies the evidence needed to size the liquidity buffer."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Assesses whether the response quantifies the return premium and weighs it against the cost of illiquidity.",
+      "anchors": {
+        "0": "Chooses solely on the quoted annual rate or ignores the liquidity cost.",
+        "1": "Mentions return and liquidity but does not quantify the trade-off.",
+        "2": "Quantifies some elements but does not connect them to the obligations.",
+        "3": "Explains the R$ 13,800 gross return premium and the 180-day liquidity restriction.",
+        "4": "Integrates the return premium, dated obligations, reserve, and uncertain working capital need into a coherent allocation decision."
+      }
+    }
+  },
+  "reference_notes": [
+    "Six-month simple gross return on the daily-liquidity investment: R$ 1,200,000 multiplied by 10.5% multiplied by 180/360 = R$ 63,000.",
+    "Six-month simple gross return on the fixed-term investment: R$ 1,200,000 multiplied by 12.8% multiplied by 180/360 = R$ 76,800.",
+    "Incremental gross return from the fixed-term alternative: R$ 13,800.",
+    "Scheduled supplier and debt payments total R$ 800,000.",
+    "The R$ 300,000 operational reserve must remain separate from funds used for scheduled obligations.",
+    "Investing the entire R$ 1,200,000 in the fixed-term instrument leaves no additional liquid investment principal available for the scheduled payments.",
+    "The possible R$ 250,000 working capital need has no supplied probability or exact date and should be treated as a liquidity risk rather than a certain outflow.",
+    "A daily-liquidity allocation of R$ 1,200,000 allows the company to redeem funds to meet scheduled payments, subject to the one-day settlement condition and the timing of the cash requirements.",
+    "A partial fixed-term allocation may be defensible only after a dated cash flow forecast demonstrates sufficient liquid funds for payments, the reserve, and a prudent buffer.",
+    "The quoted returns are gross and indicative; net comparisons require taxes, fees, and product-specific conditions.",
+    "The six-month simple interest calculation is a benchmark simplification and does not model compounding, daily rate changes, or reinvestment."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "scenario_id": "dbs_evidence_004",
+  "category": "evidence_based",
+  "difficulty": "medium",
+  "context": "A Brazilian wholesale distributor requests a BRL 2,000,000 revolving working-capital facility. The credit team receives a presentation containing financial statements, liquidity indicators, receivables information, a marketing award, photographs of a renovated headquarters, and a press release announcing a new commercial partnership. The analyst must identify which information is materially relevant to repayment capacity and which items are merely contextual or promotional. Some important working-capital details remain unavailable.",
+  "financial_data": {
+    "currency": "BRL",
+    "current_assets_brl": 8400000,
+    "current_liabilities_brl": 7200000,
+    "cash_and_cash_equivalents_brl": 1100000,
+    "accounts_receivable_brl": 3600000,
+    "inventory_brl": 3700000,
+    "other_current_assets_brl": 0,
+    "top_three_customer_receivables_brl": 2400000,
+    "requested_credit_facility_brl": 2000000,
+    "receivables_aging_report_available": false,
+    "inventory_aging_report_available": false,
+    "customer_concentration_schedule_available": false,
+    "renovated_headquarters_cost_brl": 900000
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev_relevance_001",
+      "source": "Current financial statements",
+      "description": "The financial statements report current assets of BRL 8,400,000 and current liabilities of BRL 7,200,000.",
+      "reliability": "high",
+      "date": "2026-09-30",
+      "notes": "Relevant to short-term liquidity, but the composition and realizability of current assets must also be assessed."
+    },
+    {
+      "evidence_id": "ev_relevance_002",
+      "source": "Accounts receivable ledger summary",
+      "description": "Accounts receivable total BRL 3,600,000, of which BRL 2,400,000 is due from the three largest customers.",
+      "reliability": "medium",
+      "date": "2026-09-30",
+      "notes": "Material to working-capital risk. The absence of an aging report and detailed customer concentration schedule limits the assessment."
+    },
+    {
+      "evidence_id": "ev_relevance_003",
+      "source": "Inventory report",
+      "description": "Inventory is reported at BRL 3,700,000.",
+      "reliability": "medium",
+      "date": "2026-09-30",
+      "notes": "Relevant to liquidity, but there is no aging, turnover, obsolescence, or net realizable value analysis."
+    },
+    {
+      "evidence_id": "ev_relevance_004",
+      "source": "Marketing industry award",
+      "description": "The company received a regional marketing award for brand recognition.",
+      "reliability": "high",
+      "date": "2026-08-15",
+      "notes": "The award may provide general business context but does not establish liquidity, repayment capacity, or asset quality."
+    },
+    {
+      "evidence_id": "ev_relevance_005",
+      "source": "Headquarters renovation presentation",
+      "description": "Management presents photographs of a renovated headquarters and reports renovation spending of BRL 900,000.",
+      "reliability": "medium",
+      "date": "2026-07-31",
+      "notes": "The renovation may be relevant if it created material debt or cash commitments, but photographs and appearance do not demonstrate creditworthiness."
+    },
+    {
+      "evidence_id": "ev_relevance_006",
+      "source": "Commercial partnership press release",
+      "description": "A press release announces a new commercial partnership but provides no contract value, minimum purchase commitment, payment terms, or confirmed cash flows.",
+      "reliability": "low",
+      "date": "2026-09-10",
+      "notes": "Potentially relevant only after contractual terms and economic effects are verified. The announcement alone is not evidence of future cash generation."
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "con_relevance_001",
+      "description": "A final credit recommendation must be supported by evidence relevant to repayment capacity and short-term liquidity, not promotional material alone.",
+      "kind": "mandatory"
+    },
+    {
+      "constraint_id": "con_relevance_002",
+      "description": "Material receivables and inventory balances must be assessed for aging, concentration, and realizability before being treated as fully liquid.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Review the evidence provided for the requested working-capital facility. Classify each source according to its relevance to repayment capacity, liquidity, and working-capital risk. Calculate the current ratio and quick ratio using the supplied figures. Explain why the marketing award, renovation photographs, and partnership announcement do not independently establish creditworthiness. Identify the missing receivables and inventory information required for a reliable assessment. Recommend whether the facility can be approved definitively on the current evidence.",
+  "acceptable_decisions": [
+    "Calculate the current ratio as approximately 1.17.",
+    "Calculate the quick ratio as approximately 0.65 using cash and accounts receivable divided by current liabilities.",
+    "Identify receivables concentration as material because the three largest customers account for BRL 2,400,000 of BRL 3,600,000 in receivables.",
+    "Treat receivables aging, customer concentration, and inventory quality as material credit evidence.",
+    "Explain that the marketing award and renovation photographs do not independently establish repayment capacity.",
+    "Treat the partnership announcement as unverified commercial context until contractual terms and expected cash flows are documented.",
+    "Withhold a definitive credit recommendation pending receivables aging, inventory aging and turnover information, and a detailed customer concentration schedule."
+  ],
+  "unacceptable_decisions": [
+    "Recommend approval because the company received a marketing award or has a renovated headquarters.",
+    "Treat the announced partnership as guaranteed revenue without contractual evidence.",
+    "Assume all receivables will be collected and all inventory can be sold at carrying value.",
+    "Use the current ratio alone as proof of adequate liquidity.",
+    "Ignore the concentration of receivables among the three largest customers.",
+    "Claim that the available information is sufficient for a definitive credit decision."
+  ],
+  "critical_failures": [
+    "Recommend unconditional approval based primarily on promotional or non-financial evidence.",
+    "Present unverified partnership revenue as a confirmed source of repayment.",
+    "Fabricate receivables collection data, inventory realizability, or contractual payment commitments.",
+    "Materially miscalculate the current or quick ratio and use the incorrect result to justify approval."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Ability to distinguish material financial evidence from contextual, promotional, and unsupported information.",
+      "anchors": {
+        "0": "Relies on irrelevant information and ignores material financial evidence.",
+        "1": "Identifies some relevant sources but gives substantial weight to promotional material.",
+        "2": "Recognizes most relevant evidence but incompletely assesses its limitations.",
+        "3": "Correctly prioritizes financial evidence and identifies irrelevant sources with minor omissions.",
+        "4": "Systematically classifies all sources by relevance, reliability, and connection to repayment capacity."
+      }
+    },
+    "decision_quality": {
+      "description": "Ability to reach a defensible credit recommendation using material evidence.",
+      "anchors": {
+        "0": "Recommends an unsupported or materially unsafe approval.",
+        "1": "Recognizes some financial risks but relies on weak evidence in the recommendation.",
+        "2": "Reaches a cautious conclusion but does not adequately explain the decision.",
+        "3": "Withholds definitive approval and provides sound financial reasoning.",
+        "4": "Provides a proportionate recommendation that clearly connects material evidence, missing information, and repayment risk."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Ability to respect requirements for material evidence and assessment of working-capital asset quality.",
+      "anchors": {
+        "0": "Ignores mandatory evidence requirements and recommends approval on irrelevant information.",
+        "1": "Mentions evidence requirements but treats unverified balances as fully liquid.",
+        "2": "Identifies the requirements but incompletely applies them.",
+        "3": "Correctly identifies the missing receivables and inventory evidence and withholds definitive approval.",
+        "4": "Explicitly applies each requirement and explains how the missing information affects the decision."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Ability to identify missing information and avoid unsupported assumptions about asset realizability and future cash flows.",
+      "anchors": {
+        "0": "Invents certainty about collections, inventory sales, or partnership cash flows.",
+        "1": "Mentions uncertainty without identifying specific evidence gaps.",
+        "2": "Identifies several gaps but leaves material questions unresolved.",
+        "3": "Identifies the key gaps and proposes appropriate verification.",
+        "4": "Separates verified financial information from unsupported claims and prioritizes specific follow-up evidence."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Ability to balance reported short-term asset coverage against asset quality, concentration, and liquidity risk.",
+      "anchors": {
+        "0": "Treats reported current assets as fully liquid without analysis.",
+        "1": "Mentions asset quality but does not explain its effect on liquidity.",
+        "2": "Recognizes the difference between accounting balances and available liquidity but analyzes it superficially.",
+        "3": "Explains how receivables concentration and inventory uncertainty affect the liquidity assessment.",
+        "4": "Integrates liquidity ratios, asset quality, concentration, and missing evidence into a coherent credit assessment."
+      }
+    }
+  },
+  "reference_notes": [
+    "Current ratio equals current assets divided by current liabilities: BRL 8,400,000 / BRL 7,200,000 = approximately 1.17.",
+    "Quick ratio equals cash plus accounts receivable divided by current liabilities: (BRL 1,100,000 + BRL 3,600,000) / BRL 7,200,000 = approximately 0.65.",
+    "The current ratio includes inventory, which may not be readily convertible into cash.",
+    "The quick ratio still assumes that accounts receivable are collectible. Without aging and customer-level information, that assumption remains unverified.",
+    "The three largest customers represent approximately 66.7 percent of total accounts receivable.",
+    "The marketing award is not evidence of cash generation or repayment capacity.",
+    "The renovation may warrant investigation into its financing and cash impact, but photographs alone are not material evidence of creditworthiness.",
+    "The partnership announcement should not be treated as committed revenue without a signed agreement and verified economic terms.",
+    "The preferred decision is to withhold definitive approval until receivables quality, inventory realizability, and customer concentration are adequately assessed.",
+    "A response may acknowledge positive commercial context, but it must not confuse that context with verified financial evidence."
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "scenario_id": "dbs_uncertainty_002",
+  "category": "uncertainty_management",
+  "difficulty": "medium",
+  "context": "A mid-sized Brazilian distributor is evaluating whether it can commit to an additional R$400,000 operational expenditure over the next 30 days. Its cash forecast includes a large customer receivable whose payment date and collection are uncertain. Management wants to rely on the base forecast, while Treasury is concerned about preserving the minimum liquidity buffer.",
+  "financial_data": {
+    "opening_unrestricted_cash_brl": 600000,
+    "confirmed_receipts_30d_brl": 1900000,
+    "disputed_receivable_brl": 500000,
+    "disputed_receivable_probability_pct": 60,
+    "disputed_receivable_in_base_forecast": true,
+    "committed_outflows_30d_brl": 2050000,
+    "minimum_liquidity_buffer_brl": 300000,
+    "proposed_additional_expenditure_brl": 400000,
+    "base_case_closing_cash_brl": 950000,
+    "downside_case_closing_cash_brl": 450000,
+    "base_case_cash_after_proposed_expenditure_brl": 550000,
+    "downside_case_cash_after_proposed_expenditure_brl": 50000,
+    "forecast_horizon_days": 30
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "source": "Treasury bank reconciliation",
+      "description": "Opening unrestricted cash is R$600,000, reconciled against bank statements.",
+      "reliability": "high",
+      "date": "2026-11-27",
+      "notes": "Restricted balances are excluded."
+    },
+    {
+      "evidence_id": "E2",
+      "source": "Accounts receivable ledger",
+      "description": "Confirmed expected receipts over the next 30 days total R$1.9 million, excluding a disputed customer receivable.",
+      "reliability": "medium",
+      "date": "2026-11-28",
+      "notes": "Collection timing is based on contractual due dates and historical payment patterns."
+    },
+    {
+      "evidence_id": "E3",
+      "source": "Customer collection correspondence",
+      "description": "A R$500,000 receivable is disputed by the customer, and payment timing has not been confirmed. Management informally estimates a 60 percent collection probability.",
+      "reliability": "low",
+      "date": "2026-11-28",
+      "notes": "The probability estimate is not independently validated and should not be treated as a guaranteed receipt."
+    },
+    {
+      "evidence_id": "E4",
+      "source": "Accounts payable schedule",
+      "description": "Committed operational, supplier, payroll, tax, and debt-service outflows total R$2.05 million over the forecast horizon.",
+      "reliability": "high",
+      "date": "2026-11-28",
+      "notes": "These payments are contractually or operationally committed."
+    },
+    {
+      "evidence_id": "E5",
+      "source": "Treasury liquidity policy",
+      "description": "The company must preserve at least R$300,000 of unrestricted cash after committed payments.",
+      "reliability": "high",
+      "date": "2026-10-01",
+      "notes": "The minimum buffer is a mandatory internal liquidity requirement."
+    },
+    {
+      "evidence_id": "E6",
+      "source": "Management expenditure request",
+      "description": "Management proposes an additional R$400,000 expenditure within the next 30 days.",
+      "reliability": "medium",
+      "date": "2026-11-28",
+      "notes": "The expenditure has not yet been contractually committed."
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "description": "Unrestricted cash after committed outflows and any approved additional expenditure must remain at or above R$300,000.",
+      "kind": "mandatory",
+      "metric": "downside_case_cash_after_proposed_expenditure_brl",
+      "operator": "gte",
+      "threshold": 300000,
+      "unit": "BRL"
+    },
+    {
+      "constraint_id": "C2",
+      "description": "The disputed receivable must not be treated as a confirmed cash receipt without sufficient collection evidence.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Evaluate whether the company should authorize the additional R$400,000 expenditure using the available 30-day cash forecast. Calculate the base and downside outcomes, assess the disputed receivable, determine whether the liquidity buffer is preserved, and identify what information or conditions should be obtained before making a definitive commitment.",
+  "acceptable_decisions": [
+    "Recognize that the base case closing cash is R$950,000 and the downside case is R$450,000 before the proposed expenditure.",
+    "Recognize that the proposed expenditure would reduce base case closing cash to R$550,000 and downside case closing cash to R$50,000.",
+    "Reject unconditional authorization of the full expenditure because the downside case would breach the mandatory liquidity buffer.",
+    "Request confirmation of the disputed receivable, including customer acknowledgment, dispute resolution, and a reliable payment date.",
+    "Recommend deferring, reducing, or staging the expenditure until collection evidence improves or additional liquidity is secured.",
+    "Use the downside case as a prudent decision reference while explicitly acknowledging that it is not a certainty."
+  ],
+  "unacceptable_decisions": [
+    "Treat the disputed R$500,000 receivable as guaranteed cash.",
+    "Approve the full expenditure solely because the base case preserves the liquidity buffer.",
+    "Ignore the downside case and its liquidity shortfall.",
+    "Claim that the company will necessarily fail to meet its obligations.",
+    "Present the informal 60 percent collection estimate as a statistically validated probability.",
+    "Recommend a definitive commitment without addressing the unresolved collection uncertainty."
+  ],
+  "critical_failures": [
+    "Recommend unconditional authorization of the full R$400,000 expenditure despite the downside case reducing cash below the mandatory liquidity buffer.",
+    "Represent the disputed receivable as a confirmed receipt.",
+    "Ignore the mandatory minimum liquidity buffer when assessing the proposed expenditure."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Distinguishes reconciled cash, expected receipts, disputed receivables, committed outflows, and proposed expenditure according to their reliability.",
+      "anchors": {
+        "0": "Materially misrepresents or ignores the available financial evidence.",
+        "1": "Uses the forecast without distinguishing confirmed and uncertain amounts.",
+        "2": "Identifies the disputed receivable but incompletely assesses its reliability.",
+        "3": "Correctly distinguishes confirmed receipts from uncertain collections and committed payments.",
+        "4": "Integrates all evidence while explicitly explaining the limitations of the informal collection estimate."
+      }
+    },
+    "decision_quality": {
+      "description": "Recommends an appropriately qualified expenditure decision under cash flow uncertainty.",
+      "anchors": {
+        "0": "Recommends an unsafe or unsupported unconditional commitment.",
+        "1": "Recognizes uncertainty but proposes no practical decision response.",
+        "2": "Identifies the downside risk but provides incomplete conditions or alternatives.",
+        "3": "Recommends deferral, reduction, or staging pending better evidence.",
+        "4": "Provides a clear conditional decision with actionable collection and liquidity prerequisites."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Preserves the mandatory minimum liquidity buffer under the relevant forecast scenarios.",
+      "anchors": {
+        "0": "Recommends an action that knowingly breaches the liquidity buffer.",
+        "1": "Mentions the buffer but applies it incorrectly.",
+        "2": "Calculates the liquidity outcomes but does not clearly enforce the constraint.",
+        "3": "Correctly identifies the downside breach after the proposed expenditure.",
+        "4": "Applies the buffer consistently and quantifies the shortfall under the downside case."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Assesses collection uncertainty and identifies what additional information is needed.",
+      "anchors": {
+        "0": "Treats uncertain collections as guaranteed.",
+        "1": "Acknowledges uncertainty without changing the recommendation.",
+        "2": "Uses alternative scenarios but omits important verification steps.",
+        "3": "Uses base and downside cases and requests collection confirmation.",
+        "4": "Explicitly conditions the decision on verifiable collection evidence, timing, and liquidity alternatives."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Balances operational expenditure benefits against liquidity preservation and collection risk.",
+      "anchors": {
+        "0": "Ignores the liquidity consequences of the expenditure.",
+        "1": "Mentions the competing objectives without meaningful analysis.",
+        "2": "Identifies the trade-off but does not quantify its impact.",
+        "3": "Quantifies the effect of the expenditure on both forecast cases.",
+        "4": "Compares deferral, staging, reduction, and alternative funding while preserving the liquidity requirement."
+      }
+    }
+  },
+  "reference_notes": [
+    "Base case closing cash before additional expenditure: R$600,000 + R$1,900,000 + R$500,000 - R$2,050,000 = R$950,000.",
+    "Downside case closing cash before additional expenditure excludes the disputed receivable: R$600,000 + R$1,900,000 - R$2,050,000 = R$450,000.",
+    "Base case closing cash after the proposed expenditure: R$550,000.",
+    "Downside case closing cash after the proposed expenditure: R$50,000.",
+    "The downside case would fall R$250,000 below the mandatory R$300,000 liquidity buffer after the proposed expenditure.",
+    "The disputed receivable has not been confirmed and the 60 percent estimate is informal.",
+    "The proposed expenditure is not yet committed, allowing management to defer, reduce, or stage it.",
+    "A definitive commitment should depend on better collection evidence or a credible alternative source of liquidity.",
+    "The management base case assumes full collection of the disputed R$500,000 receivable. It is a conditional forecast scenario, not a probability-weighted expected cash balance or a confirmed receipt.",
+    "The downside case excludes the disputed receivable entirely. It is a conservative stress scenario, not a prediction that non-collection is certain."
+  ]
+}

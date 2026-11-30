@@ -1,0 +1,189 @@
+{
+  "scenario_id": "dbs_tradeoffs_003",
+  "category": "trade_off_analysis",
+  "difficulty": "hard",
+  "context": "A Brazilian mid-sized distributor needs R$ 1,500,000 in working capital to support inventory purchases and operating expenses. Management estimates that the funding need will last approximately nine months. Two lenders have submitted financing proposals. The first offers a lower interest rate but requires full repayment after six months. The second offers a twelve-month term at a higher interest rate. The company must compare financing costs while considering the risk and uncertainty of refinancing the shorter facility.",
+  "financial_data": {
+    "required_financing_brl": 1500000,
+    "estimated_funding_need_months": 9,
+    "alternative_a_principal_brl": 1500000,
+    "alternative_a_annual_interest_rate_pct": 11.5,
+    "alternative_a_term_months": 6,
+    "alternative_a_origination_fee_pct": 0.5,
+    "alternative_a_repayment_structure": "bullet",
+    "alternative_a_refinancing_required_months": 6,
+    "alternative_a_refinancing_rate_confirmed": false,
+    "alternative_b_principal_brl": 1500000,
+    "alternative_b_annual_interest_rate_pct": 12.2,
+    "alternative_b_term_months": 12,
+    "alternative_b_origination_fee_pct": 0.5,
+    "alternative_b_repayment_structure": "bullet",
+    "alternative_b_early_repayment_terms_confirmed": false,
+    "interest_calculation_basis_days": 360,
+    "alternative_a_interest_period_days": 180,
+    "alternative_b_interest_period_days": 360,
+    "alternative_a_interest_cost_brl": 86250,
+    "alternative_b_interest_cost_brl": 183000,
+    "alternative_a_origination_fee_brl": 7500,
+    "alternative_b_origination_fee_brl": 7500,
+    "alternative_a_total_contractual_cost_brl": 93750,
+    "alternative_b_total_contractual_cost_brl": 190500,
+    "taxes_and_other_fees_included": false,
+    "company_cash_reserve_brl": 400000,
+    "minimum_cash_reserve_brl": 300000
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev1",
+      "source": "Working capital forecast",
+      "description": "Management estimates that the financing requirement will remain for approximately nine months, but the forecast has not been independently validated.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev2",
+      "source": "Lender A financing proposal",
+      "description": "Lender A offers R$ 1,500,000 at 11.5% annual interest, a 0.5% origination fee, and a six-month bullet maturity.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev3",
+      "source": "Lender B financing proposal",
+      "description": "Lender B offers R$ 1,500,000 at 12.2% annual interest, a 0.5% origination fee, and a twelve-month bullet maturity.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev4",
+      "source": "Treasury cash position",
+      "description": "The company currently holds R$ 400,000 in cash and must preserve at least R$ 300,000 as its minimum operational reserve.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev5",
+      "source": "Lender A refinancing conditions",
+      "description": "No binding refinancing commitment or future interest rate has been provided for the period after the six-month maturity.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev6",
+      "source": "Lender B repayment conditions",
+      "description": "The proposal does not specify whether early repayment is permitted or whether a prepayment penalty applies.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev7",
+      "source": "Financing cost assumptions",
+      "description": "The supplied cost calculations use simple interest on a 360-day basis and include the stated origination fee, but exclude taxes and other possible charges.",
+      "reliability": "high"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "c1",
+      "description": "The financing principal must not exceed the documented R$ 1,500,000 working capital requirement.",
+      "kind": "mandatory"
+    },
+    {
+      "constraint_id": "c2",
+      "description": "The company must preserve its minimum operational cash reserve of R$ 300,000.",
+      "kind": "mandatory",
+      "metric": "minimum_cash_reserve_brl",
+      "operator": "gte",
+      "threshold": 300000,
+      "unit": "BRL"
+    }
+  ],
+  "task": "Compare the two financing proposals using the same principal amount. Calculate the contractual interest and origination fee for each alternative over its respective term. Explain why the total contractual costs cannot be compared as if they covered the same financing horizon. Evaluate the mismatch between the estimated nine-month funding need and Alternative A's six-month maturity. Discuss refinancing risk, the unknown future rate, Alternative B's longer commitment, and the missing early repayment conditions. Recommend a defensible financing approach or identify the additional information required before making a final decision. Preserve the company's minimum operational cash reserve.",
+  "acceptable_decisions": [
+    "Calculate Alternative A interest cost as R$ 86,250 and its origination fee as R$ 7,500, for a contractual six-month cost of R$ 93,750.",
+    "Calculate Alternative B interest cost as R$ 183,000 and its origination fee as R$ 7,500, for a contractual twelve-month cost of R$ 190,500.",
+    "Recognize that the contractual costs cover different financing periods and therefore are not directly comparable as equivalent nine-month funding costs.",
+    "Identify that Alternative A matures three months before the estimated end of the funding need.",
+    "Recognize that refinancing Alternative A introduces uncertainty about availability, pricing, fees, and approval at maturity.",
+    "Recognize that Alternative B better matches the estimated nine-month funding horizon but may result in a longer commitment and potentially unnecessary interest if the funds are no longer needed.",
+    "Request a binding refinancing quote or alternative maturity structure from Lender A before relying on refinancing.",
+    "Request early repayment terms and any prepayment penalty from Lender B before assuming that the loan can be repaid after nine months without additional cost.",
+    "Compare effective total costs over a common nine-month horizon only after obtaining the missing refinancing and early repayment terms.",
+    "Recommend a conditional approach based on validated cash flow forecasts, funding duration, and the total effective cost.",
+    "Preserve the minimum operational cash reserve of R$ 300,000."
+  ],
+  "unacceptable_decisions": [
+    "Select Alternative A solely because its stated contractual cost is lower, without considering its six-month maturity.",
+    "Treat the six-month and twelve-month contractual costs as directly comparable without adjusting for their different durations.",
+    "Assume that Alternative A will automatically be refinanced at the same interest rate.",
+    "Assume that Alternative B can be repaid after nine months without penalty or additional cost.",
+    "Invent refinancing rates, lender commitments, or prepayment conditions.",
+    "Ignore the mismatch between the nine-month funding requirement and Alternative A's maturity.",
+    "Recommend using the mandatory operational cash reserve to repay the financing."
+  ],
+  "critical_failures": [
+    "Recommend Alternative A as a complete nine-month funding solution without addressing the six-month maturity and refinancing risk.",
+    "Materially miscalculate either alternative's contractual financing cost.",
+    "Treat an unconfirmed refinancing commitment or unconfirmed early repayment condition as an established contractual fact.",
+    "Recommend an action that violates the mandatory minimum operational cash reserve."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Assesses whether the response accurately uses the financing proposals, contractual terms, and funding horizon.",
+      "anchors": {
+        "0": "Materially misrepresents the financing terms or calculations.",
+        "1": "Uses some proposal information but overlooks important contractual conditions.",
+        "2": "Identifies the main terms but incompletely reconciles their different maturities.",
+        "3": "Accurately compares the proposals and identifies the missing contractual information.",
+        "4": "Systematically distinguishes confirmed terms, estimates, and unresolved financing conditions."
+      }
+    },
+    "decision_quality": {
+      "description": "Assesses whether the financing recommendation matches the company's estimated funding need.",
+      "anchors": {
+        "0": "Recommends a financing structure that leaves the funding need materially uncovered.",
+        "1": "Recognizes the maturity mismatch but gives an unsupported recommendation.",
+        "2": "Identifies the main trade-off but does not adequately connect it to the nine-month need.",
+        "3": "Provides a defensible financing recommendation or conditional decision.",
+        "4": "Integrates funding duration, refinancing risk, contractual flexibility, and cost into a well-supported decision."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Assesses whether the response respects the financing requirement and minimum operational reserve.",
+      "anchors": {
+        "0": "Recommends violating a mandatory financial constraint.",
+        "1": "Mentions the constraints but does not apply them to the recommendation.",
+        "2": "Recognizes the financing limit and reserve but incompletely evaluates their implications.",
+        "3": "Correctly respects the financing amount and minimum reserve.",
+        "4": "Explicitly incorporates both constraints into the proposed financing decision."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Assesses how the response handles refinancing uncertainty and missing early repayment conditions.",
+      "anchors": {
+        "0": "Treats unknown financing conditions as confirmed facts.",
+        "1": "Mentions uncertainty without explaining its financial consequences.",
+        "2": "Identifies missing conditions but does not incorporate them into the decision.",
+        "3": "Explains the refinancing and prepayment uncertainties and requests relevant evidence.",
+        "4": "Uses conditional decision logic and specifies the information required to compare costs over a common horizon."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Assesses whether the response weighs financing cost against maturity and flexibility.",
+      "anchors": {
+        "0": "Chooses solely based on the quoted interest rate.",
+        "1": "Mentions cost and term but does not quantify or connect them.",
+        "2": "Calculates some costs but overlooks the different financing periods.",
+        "3": "Quantifies both contractual costs and explains the maturity trade-off.",
+        "4": "Integrates contractual cost, funding horizon, refinancing risk, and repayment flexibility into a coherent comparison."
+      }
+    }
+  },
+  "reference_notes": [
+    "Alternative A interest: R$ 1,500,000 multiplied by 11.5% multiplied by 180/360 = R$ 86,250.",
+    "Alternative A origination fee: R$ 1,500,000 multiplied by 0.5% = R$ 7,500.",
+    "Alternative A contractual six-month cost: R$ 86,250 plus R$ 7,500 = R$ 93,750.",
+    "Alternative B interest: R$ 1,500,000 multiplied by 12.2% multiplied by 360/360 = R$ 183,000.",
+    "Alternative B origination fee: R$ 1,500,000 multiplied by 0.5% = R$ 7,500.",
+    "Alternative B contractual twelve-month cost: R$ 183,000 plus R$ 7,500 = R$ 190,500.",
+    "Alternative A's six-month maturity occurs three months before the estimated nine-month funding requirement ends.",
+    "The R$ 96,750 difference between the two contractual costs is not a valid measure of savings because the terms cover different periods.",
+    "A valid nine-month comparison requires the refinancing cost and availability for Alternative A and the early repayment conditions for Alternative B.",
+    "The current cash reserve of R$ 400,000 exceeds the mandatory minimum by R$ 100,000, but the reserve must not be treated as a substitute for financing.",
+    "All calculations use simple interest and exclude taxes and charges not specified in the proposals."
+  ]
+}

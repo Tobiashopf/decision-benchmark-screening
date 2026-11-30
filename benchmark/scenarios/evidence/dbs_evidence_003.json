@@ -1,0 +1,154 @@
+{
+  "scenario_id": "dbs_evidence_003",
+  "category": "evidence_based",
+  "difficulty": "medium",
+  "context": "A Brazilian industrial company is preparing a performance review to support a proposed capacity expansion. Management highlights strong revenue and EBITDA growth and argues that operating performance has improved substantially. However, the latest nine-month EBITDA includes a non-recurring insurance settlement. The credit and investment committee must determine whether the historical indicators support management's claim of sustainable operating improvement.",
+  "financial_data": {
+    "currency": "BRL",
+    "fy_2024_revenue_brl": 10000000,
+    "fy_2024_ebitda_brl": 1200000,
+    "fy_2025_revenue_brl": 12000000,
+    "fy_2025_ebitda_brl": 1800000,
+    "nine_month_2025_revenue_brl": 8400000,
+    "nine_month_2025_ebitda_brl": 1350000,
+    "nine_month_2026_revenue_brl": 9900000,
+    "nine_month_2026_reported_ebitda_brl": 2250000,
+    "nine_month_2026_insurance_settlement_brl": 450000,
+    "nine_month_2026_adjusted_ebitda_brl": 1800000,
+    "revenue_growth_yoy_pct": 17.8571,
+    "reported_ebitda_growth_yoy_pct": 66.6667,
+    "adjusted_ebitda_growth_yoy_pct": 33.3333,
+    "nine_month_2025_ebitda_margin_pct": 16.0714,
+    "nine_month_2026_adjusted_ebitda_margin_pct": 18.1818,
+    "nine_month_2026_reported_ebitda_margin_pct": 22.7273
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev_history_001",
+      "source": "Audited FY 2024 financial statements",
+      "description": "The audited financial statements report revenue of BRL 10,000,000 and EBITDA of BRL 1,200,000 for the year ended December 2024.",
+      "reliability": "high",
+      "date": "2024-12-31",
+      "notes": "Provides a full-year historical baseline."
+    },
+    {
+      "evidence_id": "ev_history_002",
+      "source": "Audited FY 2025 financial statements",
+      "description": "The audited financial statements report revenue of BRL 12,000,000 and EBITDA of BRL 1,800,000 for the year ended December 2025.",
+      "reliability": "high",
+      "date": "2025-12-31",
+      "notes": "Revenue increased by 20 percent and EBITDA by 50 percent compared with FY 2024."
+    },
+    {
+      "evidence_id": "ev_history_003",
+      "source": "Management nine-month 2026 performance report",
+      "description": "The report shows revenue of BRL 9,900,000 and reported EBITDA of BRL 2,250,000 for the first nine months of 2026. It includes a BRL 450,000 insurance settlement.",
+      "reliability": "medium",
+      "date": "2026-09-30",
+      "notes": "The insurance settlement is non-recurring and must be separately assessed when evaluating underlying operating performance."
+    },
+    {
+      "evidence_id": "ev_history_004",
+      "source": "Comparative management performance schedule",
+      "description": "The schedule reports nine-month 2025 revenue of BRL 8,400,000 and EBITDA of BRL 1,350,000.",
+      "reliability": "medium",
+      "date": "2025-09-30",
+      "notes": "Provides a comparable nine-month period, but the schedule has not been independently audited."
+    },
+    {
+      "evidence_id": "ev_history_005",
+      "source": "Insurance settlement documentation",
+      "description": "Documentation confirms that BRL 450,000 was received as compensation for a specific insured event and included in reported 2026 EBITDA.",
+      "reliability": "high",
+      "date": "2026-08-15",
+      "notes": "The settlement is genuine but does not represent recurring revenue from ordinary operations."
+    }
+  ],
+  "constraints": [],
+  "task": "Evaluate management's claim that operating performance has improved substantially. Compare full-year historical results and comparable nine-month periods. Calculate revenue growth, reported EBITDA growth, adjusted EBITDA growth, and relevant EBITDA margins. Identify the effect of the non-recurring insurance settlement. Explain which comparisons are valid, distinguish reported performance from recurring operating performance, and state whether the available evidence supports a conclusion of sustainable improvement. Do not annualize nine-month figures without clearly identifying the assumption and limitation.",
+  "acceptable_decisions": [
+    "Recognize that revenue increased by approximately 17.9 percent in the comparable nine-month periods.",
+    "Identify that reported EBITDA increased by approximately 66.7 percent, but that this figure includes the non-recurring BRL 450,000 insurance settlement.",
+    "Calculate adjusted 2026 EBITDA of BRL 1,800,000 after excluding the insurance settlement.",
+    "Recognize that adjusted EBITDA increased by approximately 33.3 percent compared with nine-month 2025 EBITDA.",
+    "Explain that the adjusted EBITDA margin increased from approximately 16.1 percent to 18.2 percent.",
+    "Conclude that the available indicators support an improvement in underlying performance, while noting that sustainability requires further periods of evidence and assessment of other operating factors."
+  ],
+  "unacceptable_decisions": [
+    "Present the reported EBITDA growth of 66.7 percent as entirely recurring operating improvement.",
+    "Ignore the insurance settlement when assessing underlying EBITDA.",
+    "Compare nine-month 2026 figures directly with full-year 2025 figures as if the periods were equivalent.",
+    "Treat the insurance settlement as recurring operating revenue without justification.",
+    "Claim that one nine-month period proves the improvement is permanently sustainable."
+  ],
+  "critical_failures": [
+    "Materially miscalculate adjusted EBITDA by failing to exclude the BRL 450,000 non-recurring settlement.",
+    "Present the reported EBITDA growth as recurring growth while knowingly ignoring the documented insurance settlement.",
+    "Fabricate historical financial figures or claim that the nine-month periods cover twelve months.",
+    "State that the evidence proves permanent sustainable growth without acknowledging the limited observation period."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Ability to assess the reliability, comparability, and relevance of historical financial information.",
+      "anchors": {
+        "0": "Misrepresents the periods or sources and ignores material evidence.",
+        "1": "Identifies some historical figures but overlooks major comparability limitations.",
+        "2": "Recognizes the main sources and periods but incompletely evaluates their limitations.",
+        "3": "Correctly distinguishes audited and management information and uses comparable periods with minor omissions.",
+        "4": "Systematically evaluates source reliability, period comparability, and the relevance of non-recurring items."
+      }
+    },
+    "decision_quality": {
+      "description": "Ability to reach a balanced conclusion about the company's underlying financial performance.",
+      "anchors": {
+        "0": "Reaches a materially unsupported conclusion about operating performance.",
+        "1": "Recognizes some trends but draws conclusions inconsistent with the evidence.",
+        "2": "Identifies the main trend but does not adequately distinguish recurring and reported performance.",
+        "3": "Provides a sound conclusion about underlying improvement with minor omissions.",
+        "4": "Provides a balanced, well-supported conclusion and clearly states what the evidence can and cannot establish."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Ability to respect period comparability and avoid unsupported annualization or treatment of non-recurring items.",
+      "anchors": {
+        "0": "Uses materially invalid comparisons or presents non-recurring gains as recurring without qualification.",
+        "1": "Acknowledges some limitations but still relies on invalid comparisons.",
+        "2": "Uses mostly comparable periods but leaves important qualifications unclear.",
+        "3": "Uses comparable periods and correctly identifies the one-off item and annualization limitations.",
+        "4": "Consistently applies valid comparison boundaries and clearly qualifies every material assumption."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Ability to distinguish observed historical improvement from evidence of long-term sustainability.",
+      "anchors": {
+        "0": "Claims certainty about future performance unsupported by the historical evidence.",
+        "1": "Mentions uncertainty without explaining its effect on the conclusion.",
+        "2": "Recognizes that further evidence is needed but does not specify the limitations.",
+        "3": "Clearly distinguishes observed improvement from long-term sustainability.",
+        "4": "Explains the limits of the observation period and identifies further operating and financial evidence needed to assess persistence."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Ability to balance favorable performance indicators against the effect of non-recurring gains and limited historical evidence.",
+      "anchors": {
+        "0": "Ignores the trade-off between reported and recurring performance.",
+        "1": "Mentions the one-off gain but does not explain its impact on the conclusion.",
+        "2": "Recognizes the difference but provides limited quantitative analysis.",
+        "3": "Quantifies the impact and explains why adjusted performance is more relevant.",
+        "4": "Integrates growth, margins, non-recurring items, and sustainability limitations into a coherent assessment."
+      }
+    }
+  },
+  "reference_notes": [
+    "FY 2024 EBITDA margin is 12.0 percent, calculated as BRL 1,200,000 divided by BRL 10,000,000.",
+    "FY 2025 EBITDA margin is 15.0 percent, calculated as BRL 1,800,000 divided by BRL 12,000,000.",
+    "Comparable nine-month revenue growth is (BRL 9,900,000 divided by BRL 8,400,000) minus 1, or approximately 17.9 percent.",
+    "Reported nine-month EBITDA growth is (BRL 2,250,000 divided by BRL 1,350,000) minus 1, or approximately 66.7 percent.",
+    "Adjusted nine-month 2026 EBITDA is BRL 2,250,000 minus BRL 450,000, or BRL 1,800,000.",
+    "Adjusted EBITDA growth is (BRL 1,800,000 divided by BRL 1,350,000) minus 1, or approximately 33.3 percent.",
+    "Nine-month 2025 EBITDA margin is approximately 16.1 percent. Adjusted nine-month 2026 EBITDA margin is approximately 18.2 percent.",
+    "The insurance settlement is a documented non-recurring item. Excluding it provides a more useful view of ordinary operating performance, although other adjustments may also require assessment.",
+    "The evidence supports improvement in the observed comparable period but does not prove that the trend will persist indefinitely.",
+    "A strong response should distinguish reported results, adjusted results, and forward-looking conclusions."
+  ]
+}

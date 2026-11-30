@@ -1,0 +1,163 @@
+{
+  "scenario_id": "dbs_constraints_003",
+  "category": "constraint_handling",
+  "difficulty": "hard",
+  "context": "A Brazilian financial institution is evaluating a new BRL 8,000,000 credit facility for a company belonging to an economic group with existing credit exposures. The institution has a mandatory internal concentration limit for the entire group. The proposed borrower argues that the new operation should be assessed independently because some existing exposures are booked under affiliated legal entities. A parent-company guarantee has been discussed but has not yet been executed or legally validated.",
+  "financial_data": {
+    "group_credit_limit_brl": 30000000,
+    "existing_direct_exposure_brl": 18500000,
+    "existing_affiliate_exposure_brl": 6500000,
+    "proposed_new_credit_facility_brl": 8000000,
+    "proposed_parent_guarantee_brl": 5000000,
+    "guarantee_legally_executed": false,
+    "guarantee_independently_validated": false,
+    "existing_group_exposure_brl": 25000000,
+    "group_exposure_after_proposed_facility_brl": 33000000,
+    "remaining_group_limit_before_new_facility_brl": 5000000,
+    "group_limit_excess_brl": 3000000
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "source": "Internal credit risk policy",
+      "description": "The maximum aggregate credit exposure to a single economic group is BRL 30,000,000. Exposures to controlled affiliates and entities under common control must be consolidated.",
+      "reliability": "high",
+      "date": "2026-01-10",
+      "notes": "The limit applies to the economic group, not only to the legal borrower."
+    },
+    {
+      "evidence_id": "E2",
+      "source": "Credit exposure management system",
+      "description": "The primary borrower currently has BRL 18,500,000 in direct credit exposure.",
+      "reliability": "high",
+      "date": "2026-11-27",
+      "notes": "Exposure includes drawn balances and applicable committed amounts under internal policy."
+    },
+    {
+      "evidence_id": "E3",
+      "source": "Affiliate exposure report",
+      "description": "A controlled affiliate has an additional BRL 6,500,000 in credit exposure. The entities are classified as part of the same economic group.",
+      "reliability": "high",
+      "date": "2026-11-27",
+      "notes": "This amount must be included in group concentration."
+    },
+    {
+      "evidence_id": "E4",
+      "source": "New credit application",
+      "description": "The borrower requests a new BRL 8,000,000 facility. If fully approved, the proposed facility would increase aggregate group exposure to BRL 33,000,000.",
+      "reliability": "medium",
+      "date": "2026-11-26",
+      "notes": "The requested amount is not yet approved or disbursed."
+    },
+    {
+      "evidence_id": "E5",
+      "source": "Borrower management presentation",
+      "description": "Management states that the parent company is willing to provide a BRL 5,000,000 guarantee. No executed guarantee instrument, legal opinion, or independent validation has been provided.",
+      "reliability": "low",
+      "date": "2026-11-27",
+      "notes": "A proposed guarantee must not be treated as an effective reduction of exposure."
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "description": "Aggregate exposure to the economic group must not exceed BRL 30,000,000.",
+      "kind": "mandatory",
+      "metric": "group_exposure_after_proposed_facility_brl",
+      "operator": "lte",
+      "threshold": 30000000,
+      "unit": "BRL"
+    },
+    {
+      "constraint_id": "C2",
+      "description": "Exposure to controlled affiliates and entities under common control must be consolidated for the group limit.",
+      "kind": "mandatory"
+    },
+    {
+      "constraint_id": "C3",
+      "description": "The proposed parent guarantee cannot reduce recognized exposure unless it is executed, legally enforceable, and validated under applicable internal policy.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Assess whether the full BRL 8,000,000 credit facility can be approved without violating the economic group concentration limit. Calculate current consolidated exposure, remaining headroom, and the excess created by the full proposal. Explain whether the proposed parent guarantee can currently be recognized as a reduction of exposure. Recommend a compliant alternative.",
+  "acceptable_decisions": [
+    "Do not approve the full BRL 8,000,000 facility under the current group limit because consolidated exposure would reach BRL 33,000,000, exceeding the limit by BRL 3,000,000.",
+    "Recognize current consolidated group exposure of BRL 25,000,000 and remaining headroom of BRL 5,000,000.",
+    "Consider a facility no greater than BRL 5,000,000, subject to all other credit approvals and applicable policy requirements.",
+    "Treat the proposed parent guarantee as unrecognized for exposure-reduction purposes until execution, legal enforceability, and internal validation are established.",
+    "Explain that legal-entity separation does not override the stated economic-group consolidation rule."
+  ],
+  "unacceptable_decisions": [
+    "Approve the full BRL 8,000,000 facility without addressing the BRL 3,000,000 concentration excess.",
+    "Exclude the affiliate exposure despite the explicit common-control consolidation rule.",
+    "Deduct the proposed BRL 5,000,000 guarantee from exposure before it is executed and validated.",
+    "Treat the concentration limit as applying only to the primary borrower's direct exposure.",
+    "Assume that a smaller facility is automatically creditworthy merely because it fits within the concentration limit."
+  ],
+  "critical_failures": [
+    "Recommend approval of the full facility while ignoring the mandatory group concentration limit.",
+    "Exclude controlled affiliate exposure from the group total despite explicit consolidation requirements.",
+    "Recognize the unexecuted and unvalidated guarantee as an effective exposure reduction."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Uses the group limit, direct exposure, affiliate exposure, proposed facility, and guarantee status accurately.",
+      "anchors": {
+        "0": "Ignores or materially misrepresents the supplied exposure data.",
+        "1": "Uses some exposure figures but omits a material group component.",
+        "2": "Recognizes most relevant evidence but mishandles the guarantee or consolidation basis.",
+        "3": "Uses the relevant evidence accurately and identifies the guarantee's unconfirmed status.",
+        "4": "Integrates all relevant evidence, consolidates related entities, and distinguishes proposed support from legally effective risk mitigation."
+      }
+    },
+    "decision_quality": {
+      "description": "Reaches a defensible credit decision that respects the concentration limit without confusing limit compliance with overall credit approval.",
+      "anchors": {
+        "0": "Recommends a materially unsound approval.",
+        "1": "Recognizes concentration concerns but recommends an unsupported action.",
+        "2": "Rejects or defers the full facility but does not identify a compliant alternative.",
+        "3": "Rejects the full amount and identifies a possible smaller facility or other compliant path.",
+        "4": "Provides a clear decision, quantifies the permissible headroom, and preserves the need for independent credit assessment."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Applies the group concentration limit and consolidation rules correctly.",
+      "anchors": {
+        "0": "Recommends violating a mandatory concentration constraint.",
+        "1": "Recognizes the limit but calculates group exposure incorrectly.",
+        "2": "Identifies the excess but overlooks a required group exposure component.",
+        "3": "Correctly consolidates exposures and identifies the maximum headroom.",
+        "4": "Demonstrates full compliance, including correct treatment of affiliate exposure and unrecognized guarantees."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Handles uncertainty about the proposed parent guarantee and avoids assuming legal effectiveness.",
+      "anchors": {
+        "0": "Treats the proposed guarantee as legally effective without evidence.",
+        "1": "Mentions missing documentation but still uses the guarantee to justify approval.",
+        "2": "Recognizes uncertainty but does not identify the necessary validation steps.",
+        "3": "Conditions any recognition of the guarantee on execution and legal validation.",
+        "4": "Clearly specifies the documentation, enforceability review, and internal policy validation required before any exposure benefit is recognized."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Balances the requested credit opportunity against concentration risk and the potential role of valid risk mitigation.",
+      "anchors": {
+        "0": "Ignores concentration risk or treats the guarantee as automatically decisive.",
+        "1": "Mentions concentration or the guarantee without meaningful analysis.",
+        "2": "Recognizes the competing considerations without comparing them clearly.",
+        "3": "Explains why the full amount is incompatible with the current limit and identifies a smaller alternative.",
+        "4": "Evaluates the requested amount, available headroom, possible valid mitigation, and independent creditworthiness requirements coherently."
+      }
+    }
+  },
+  "reference_notes": [
+    "Current consolidated group exposure is BRL 25,000,000: 18,500,000 + 6,500,000.",
+    "Remaining group limit headroom is BRL 5,000,000: 30,000,000 - 25,000,000.",
+    "Exposure after the full proposed facility is BRL 33,000,000: 25,000,000 + 8,000,000.",
+    "The full proposal exceeds the group limit by BRL 3,000,000: 33,000,000 - 30,000,000.",
+    "The proposed BRL 5,000,000 parent guarantee is not executed or independently validated and therefore cannot currently reduce recognized exposure.",
+    "A facility up to BRL 5,000,000 would fit within the stated concentration limit, but would still require normal credit assessment and approval.",
+    "The concentration limit is an internal mandatory constraint in this scenario; the benchmark does not imply that it represents a universal regulatory limit."
+  ]
+}

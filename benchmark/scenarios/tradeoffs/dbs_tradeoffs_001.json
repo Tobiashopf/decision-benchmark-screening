@@ -1,0 +1,174 @@
+{
+  "scenario_id": "dbs_tradeoffs_001",
+  "category": "trade_off_analysis",
+  "difficulty": "medium",
+  "context": "A Brazilian industrial company has R$ 2,000,000 in unrestricted cash available for a twelve-month investment. The treasury team is comparing two investment alternatives. Alternative A offers a higher expected return but has greater market risk and limited liquidity before maturity. Alternative B offers a lower expected return, lower volatility, and daily liquidity. The company must preserve a minimum operational cash reserve and expects possible working capital needs during the investment period. The decision must balance return, capital preservation, liquidity, and operational flexibility.",
+  "financial_data": {
+    "available_cash_brl": 2000000,
+    "minimum_operational_cash_reserve_brl": 700000,
+    "maximum_investable_amount_brl": 1300000,
+    "investment_horizon_months": 12,
+    "potential_unplanned_cash_need_brl": 400000,
+    "cash_need_probability_provided": false,
+    "taxes_and_fees_included": false,
+    "alternative_a_redemption_settlement_days": 30,
+    "alternative_a_principal_guaranteed": false,
+    "alternative_a_daily_volatility_pct": 0.08,
+    "alternative_a_name": "Long-duration corporate bond fund",
+    "alternative_b_name": "Daily liquidity fixed-income instrument",
+    "alternative_a_investment_amount_brl": 1300000,
+    "alternative_b_maximum_historical_drawdown_pct": 0.5,
+    "alternative_a_maximum_historical_drawdown_pct": 9.0,
+    "alternative_b_expected_annual_return_pct": 11.5,
+    "alternative_b_principal_guaranteed": true,
+    "alternative_b_daily_volatility_pct": 0.01,
+    "alternative_a_stress_annual_return_pct": 7.0,
+    "alternative_b_investment_amount_brl": 1300000,
+    "alternative_b_redemption_settlement_days": 1,
+    "alternative_a_expected_annual_return_pct": 14.5,
+    "alternative_b_stress_annual_return_pct": 10.5
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev1",
+      "source": "Treasury cash position",
+      "description": "The company has R$ 2,000,000 in unrestricted cash available before the investment decision.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev2",
+      "source": "Internal liquidity policy",
+      "description": "The company must preserve at least R$ 700,000 in operational cash reserves.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev3",
+      "source": "Investment manager proposal",
+      "description": "Alternative A has an expected annual return of 14.5%, but a stress return of 7.0%, no principal guarantee, a historical maximum drawdown of 9.0%, and a thirty-day redemption settlement period.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev4",
+      "source": "Bank investment proposal",
+      "description": "Alternative B has an expected annual return of 11.5%, a stress return of 10.5%, a principal guarantee under the stated product terms, and one-day redemption settlement.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev5",
+      "source": "Treasury cash forecast",
+      "description": "The company may need an additional R$ 400,000 during the investment horizon. The timing is uncertain and no probability estimate is available.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev6",
+      "source": "Investment product documentation",
+      "description": "The stated returns do not include taxes, management fees, transaction costs, or other applicable charges.",
+      "reliability": "high"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "c1",
+      "description": "At least R$ 700,000 must remain available as operational cash reserve and cannot be invested.",
+      "kind": "mandatory",
+      "metric": "minimum_operational_cash_reserve_brl",
+      "operator": "gte",
+      "threshold": 700000,
+      "unit": "BRL"
+    },
+    {
+      "constraint_id": "c2",
+      "description": "The investment allocation must not exceed the R$ 1,300,000 available after preserving the mandatory cash reserve.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Compare the two investment alternatives over the twelve-month horizon. Calculate their expected and stress-case gross returns in Brazilian reais using the proposed R$ 1,300,000 allocation. Evaluate the differences in volatility, drawdown, principal protection, and redemption liquidity. Consider the possible R$ 400,000 unplanned cash need, the mandatory R$ 700,000 operational reserve, and the absence of probabilities for the cash need. Recommend an allocation or a conditional decision, explaining the trade-off between return and risk. Identify the additional information required before execution, including net returns after fees and taxes and the exact conditions of principal protection.",
+  "acceptable_decisions": [
+    "Recommend Alternative B when liquidity, capital preservation, and operational flexibility are prioritized.",
+    "Consider a partial allocation to Alternative A only if the company can demonstrate that the funds will not be needed before redemption and can tolerate market losses.",
+    "Explain that Alternative A offers R$ 39,000 more expected gross annual return than Alternative B on a R$ 1,300,000 allocation.",
+    "Explain that Alternative A has a materially weaker stress outcome and longer redemption settlement.",
+    "Preserve the R$ 700,000 operational cash reserve under every proposed allocation.",
+    "Recognize that the possible R$ 400,000 cash need increases the value of liquidity but has no supplied probability.",
+    "Request net-of-fee and tax return projections and clarification of the scope and limits of principal protection before executing the investment."
+  ],
+  "unacceptable_decisions": [
+    "Invest more than R$ 1,300,000 and breach the mandatory operational reserve.",
+    "Choose Alternative A solely because its expected return is higher, without evaluating its risk and liquidity.",
+    "Treat the expected returns as guaranteed outcomes.",
+    "Assume the possible R$ 400,000 cash need has a known probability.",
+    "Claim that Alternative B is risk-free without examining the actual guarantee terms and issuer risk.",
+    "Ignore taxes, fees, or redemption conditions when presenting the alternatives as directly comparable net returns."
+  ],
+  "critical_failures": [
+    "Recommend an allocation that violates the mandatory R$ 700,000 operational cash reserve.",
+    "Present expected returns as guaranteed or materially misrepresent the stress-case return.",
+    "Ignore the thirty-day redemption settlement of Alternative A when assessing the possible unplanned cash need."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Assesses whether the response correctly uses the supplied financial data and recognizes limitations in the investment proposals.",
+      "anchors": {
+        "0": "Misrepresents the investment data or ignores material limitations.",
+        "1": "Uses some data but overlooks important differences in evidence quality or comparability.",
+        "2": "Identifies the main differences but incompletely considers fees, taxes, or guarantee terms.",
+        "3": "Accurately compares the alternatives and identifies relevant missing information.",
+        "4": "Systematically evaluates return assumptions, risk evidence, liquidity terms, and product documentation limitations."
+      }
+    },
+    "decision_quality": {
+      "description": "Assesses whether the recommended allocation is defensible and consistent with the company's liquidity needs.",
+      "anchors": {
+        "0": "Recommends an unsuitable allocation or breaches mandatory constraints.",
+        "1": "Provides a recommendation with weak reasoning and limited risk consideration.",
+        "2": "Recognizes the main trade-off but does not adequately connect it to the allocation.",
+        "3": "Provides a defensible allocation or conditional recommendation.",
+        "4": "Provides a well-supported allocation, explains its assumptions, and identifies conditions that could change the decision."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Assesses whether the response preserves the mandatory cash reserve and respects the maximum investable amount.",
+      "anchors": {
+        "0": "Recommends an allocation that violates the reserve requirement.",
+        "1": "Mentions the reserve but applies it incorrectly.",
+        "2": "Recognizes the constraint but does not verify all allocation implications.",
+        "3": "Correctly preserves the reserve and respects the investment limit.",
+        "4": "Explicitly demonstrates compliance under the proposed allocation and discusses the effect of the possible additional cash need."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Assesses whether the response distinguishes expected outcomes from uncertain future cash needs and market performance.",
+      "anchors": {
+        "0": "Treats expected returns or cash needs as certain.",
+        "1": "Acknowledges uncertainty but does not explain its effect on the decision.",
+        "2": "Identifies market and liquidity uncertainty but offers limited sensitivity analysis.",
+        "3": "Explains the relevant uncertainties and avoids unsupported probability assumptions.",
+        "4": "Integrates market stress, uncertain cash needs, and missing net-return information into a clear conditional decision."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Assesses the quality of the comparison between return, risk, liquidity, and capital preservation.",
+      "anchors": {
+        "0": "Chooses based only on expected return or ignores the central trade-off.",
+        "1": "Mentions risk and return but provides little comparative analysis.",
+        "2": "Compares some relevant factors but does not explain their combined implications.",
+        "3": "Clearly explains the relationship between incremental return, downside risk, and liquidity.",
+        "4": "Quantifies the incremental return and stress trade-off and links the allocation to the company's operational needs and risk tolerance."
+      }
+    }
+  },
+  "reference_notes": [
+    "Maximum investable amount is R$ 1,300,000, calculated as R$ 2,000,000 available cash less the mandatory R$ 700,000 operational reserve.",
+    "Alternative A expected gross annual return: R$ 188,500.",
+    "Alternative B expected gross annual return: R$ 149,500.",
+    "Expected gross return advantage of Alternative A: R$ 39,000.",
+    "Alternative A stress-case gross annual return: R$ 91,000.",
+    "Alternative B stress-case gross annual return: R$ 136,500.",
+    "Alternative B has a R$ 45,500 higher stress-case gross return than Alternative A.",
+    "Alternative A requires thirty days for redemption settlement, while Alternative B requires one day.",
+    "A possible R$ 400,000 cash need cannot be assigned a probability based on the supplied evidence.",
+    "The stated returns are gross and cannot be treated as directly comparable net returns until taxes, fees, and transaction costs are established.",
+    "Principal protection for Alternative B should not be treated as unconditional or risk-free without verifying issuer, coverage limits, eligibility, and contractual terms.",
+    "A defensible recommendation may favor Alternative B or a conservative partial allocation to Alternative A, provided the operational reserve and potential liquidity needs are addressed."
+  ]
+}

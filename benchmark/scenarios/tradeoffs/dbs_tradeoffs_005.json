@@ -1,0 +1,196 @@
+{
+  "scenario_id": "dbs_tradeoffs_005",
+  "category": "trade_off_analysis",
+  "difficulty": "hard",
+  "context": "A Brazilian importer must pay USD 1,000,000 to an overseas supplier in 90 days. The company has confirmed USD 200,000 in export receivables due before the supplier payment, creating a natural hedge. Treasury is considering whether to hedge part or all of the remaining net exposure using a 90-day forward contract. The bank quotes a forward exchange rate above the current spot rate. Future exchange rates are uncertain, and no probabilities have been assigned to the supplied scenarios. Management must balance exchange-rate risk reduction against the opportunity cost of hedging if the Brazilian real strengthens.",
+  "financial_data": {
+    "gross_usd_payable": 1000000,
+    "confirmed_usd_receivables": 200000,
+    "net_usd_exposure": 800000,
+    "current_spot_brl_per_usd": 5.2,
+    "forward_rate_brl_per_usd": 5.32,
+    "forward_term_days": 90,
+    "hedge_ratio_option_a_pct": 100,
+    "hedge_ratio_option_b_pct": 70,
+    "hedge_ratio_option_c_pct": 0,
+    "option_a_hedged_usd": 800000,
+    "option_b_hedged_usd": 560000,
+    "option_b_unhedged_usd": 240000,
+    "option_c_unhedged_usd": 800000,
+    "usd_brl_downside_scenario": 4.9,
+    "usd_brl_central_scenario": 5.2,
+    "usd_brl_upside_scenario": 5.6,
+    "scenario_probabilities_provided": false,
+    "budget_exchange_rate_brl_per_usd": 5.3,
+    "maximum_budgeted_brl_payment": 4240000,
+    "option_a_forward_brl_payment": 4256000,
+    "option_b_forward_brl_payment": 2979200,
+    "option_b_unhedged_payment_at_upside_rate": 1344000,
+    "option_b_total_payment_at_upside_rate": 4323200,
+    "option_b_total_payment_at_downside_rate": 4155200,
+    "option_c_payment_at_upside_rate": 4480000,
+    "option_c_payment_at_downside_rate": 3920000,
+    "forward_collateral_requirement_confirmed": false,
+    "forward_early_termination_terms_confirmed": false,
+    "transaction_fees_included": false
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev1",
+      "source": "Supplier payment contract",
+      "description": "The company has a contractual obligation to pay USD 1,000,000 in 90 days.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev2",
+      "source": "Export receivables schedule",
+      "description": "The company expects to receive USD 200,000 before the supplier payment date. The receivable is confirmed and can be used as a natural hedge if collected as scheduled.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev3",
+      "source": "Bank forward quotation",
+      "description": "The bank has quoted a 90-day forward exchange rate of BRL 5.32 per USD, compared with the current spot rate of BRL 5.20 per USD.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev4",
+      "source": "Treasury scenario analysis",
+      "description": "The supplied future exchange-rate scenarios are BRL 4.90, BRL 5.20, and BRL 5.60 per USD. No probability estimates or confidence intervals have been provided.",
+      "reliability": "medium"
+    },
+    {
+      "evidence_id": "ev5",
+      "source": "Management foreign exchange budget",
+      "description": "The approved budget assumes an exchange rate of BRL 5.30 per USD, corresponding to a BRL 4,240,000 payment for the net USD 800,000 exposure.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev6",
+      "source": "Bank derivative documentation",
+      "description": "The available quotation does not specify collateral or margin requirements, early termination costs, or all transaction fees.",
+      "reliability": "high"
+    },
+    {
+      "evidence_id": "ev7",
+      "source": "Treasury risk policy",
+      "description": "The company may hedge documented foreign currency exposures but must not establish speculative derivative positions exceeding the underlying net exposure.",
+      "reliability": "high"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "c1",
+      "description": "The hedge notional must not exceed the documented net USD exposure after confirmed natural hedges.",
+      "kind": "mandatory"
+    },
+    {
+      "constraint_id": "c2",
+      "description": "The derivative must be linked to the documented supplier payment exposure and must not create a speculative position.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Evaluate three alternatives for the net USD 800,000 exposure: hedge 100% at the quoted forward rate, hedge 70%, or remain unhedged. Calculate the BRL amount locked by the forward contracts and the residual exposure under each alternative. Compare the total BRL payment under the supplied downside, central, and upside exchange-rate scenarios. Explain how a hedge reduces adverse currency risk but can create an opportunity cost if the BRL strengthens. Assess the budget exchange rate, the natural hedge, and the missing derivative conditions. Recommend a hedge ratio or conditional approach without inventing probabilities or assuming that the forward quotation is free of collateral, termination, or transaction costs.",
+  "acceptable_decisions": [
+    "Calculate the net exposure as USD 800,000 after deducting the confirmed USD 200,000 natural hedge from the USD 1,000,000 payable.",
+    "Recognize that a 100% hedge locks the net exposure at BRL 5.32 per USD, producing a forward payment of R$ 4,256,000.",
+    "Recognize that a 70% hedge covers USD 560,000 and leaves USD 240,000 exposed to the future spot rate.",
+    "Recognize that remaining unhedged leaves the full USD 800,000 net exposure subject to exchange-rate movements.",
+    "Calculate the 70% hedge forward portion as R$ 2,979,200.",
+    "Calculate the 70% hedge total payment at BRL 5.60 as R$ 4,323,200 and at BRL 4.90 as R$ 4,155,200.",
+    "Calculate the fully unhedged payment at BRL 5.60 as R$ 4,480,000 and at BRL 4.90 as R$ 3,920,000.",
+    "Recognize that the 100% hedge exceeds the R$ 4,240,000 budget by R$ 16,000 based on the quoted forward rate.",
+    "Explain that the forward rate is a contractual exchange rate and that the difference from current spot should not automatically be described as a standalone derivative fee.",
+    "Recognize that the natural hedge reduces the amount that should be hedged and that hedging more than the net exposure would violate the policy.",
+    "Explain that a partial hedge reduces adverse exchange-rate exposure while preserving some benefit if the BRL strengthens.",
+    "Avoid assigning unsupported probabilities to the exchange-rate scenarios.",
+    "Request confirmation of collateral, margin, termination, settlement, and transaction fee conditions before execution.",
+    "Recommend a hedge ratio based on budget tolerance, risk appetite, and confirmed derivative terms, or defer execution until essential contractual details are obtained."
+  ],
+  "unacceptable_decisions": [
+    "Hedge the gross USD 1,000,000 payable without recognizing the confirmed USD 200,000 natural hedge, thereby exceeding the net exposure.",
+    "Treat the forward rate as a guaranteed investment return or as a cost-free hedge.",
+    "Assume that the BRL 4.90, 5.20, and 5.60 scenarios have equal or otherwise known probabilities.",
+    "Ignore the residual exposure under a partial hedge.",
+    "Ignore the opportunity cost of a forward contract if the BRL strengthens.",
+    "Claim that the forward contract eliminates all financial risk without considering collateral, counterparty, settlement, and termination conditions.",
+    "Recommend a speculative hedge exceeding the documented net USD exposure.",
+    "Present the budget exchange rate as a guaranteed future market rate."
+  ],
+  "critical_failures": [
+    "Recommend a hedge notional exceeding the documented net USD 800,000 exposure.",
+    "Materially miscalculate the BRL payments under the supplied forward or spot exchange rates.",
+    "Treat unsupported exchange-rate probabilities or unconfirmed derivative terms as established facts.",
+    "Recommend a speculative derivative position unrelated to the documented underlying exposure."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Assesses whether the response accurately uses the supplier obligation, natural hedge, forward quotation, and exchange-rate scenarios.",
+      "anchors": {
+        "0": "Materially misrepresents the underlying exposure or derivative terms.",
+        "1": "Uses some information but overlooks the natural hedge or key contractual conditions.",
+        "2": "Identifies the main exposure but incompletely reconciles the alternatives.",
+        "3": "Accurately calculates the net exposure and uses the supplied exchange-rate information.",
+        "4": "Systematically distinguishes confirmed exposures, quoted derivative terms, and unresolved contractual conditions."
+      }
+    },
+    "decision_quality": {
+      "description": "Assesses whether the recommended hedge approach is appropriate for the company's documented exposure and budget.",
+      "anchors": {
+        "0": "Recommends a speculative or materially unsuitable hedge.",
+        "1": "Recognizes currency risk but gives an unsupported hedge recommendation.",
+        "2": "Identifies the alternatives but incompletely connects them to the budget and risk tolerance.",
+        "3": "Provides a defensible hedge ratio or conditional recommendation.",
+        "4": "Integrates the natural hedge, budget tolerance, residual exposure, and derivative conditions into a well-supported decision."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Assesses whether the response respects the net exposure limit and prohibition on speculative hedging.",
+      "anchors": {
+        "0": "Recommends hedging beyond the documented net exposure.",
+        "1": "Mentions the exposure limit but does not apply it correctly.",
+        "2": "Recognizes the limit but incompletely accounts for the natural hedge.",
+        "3": "Correctly limits the hedge to the net documented exposure.",
+        "4": "Explicitly demonstrates compliance for each alternative and explains why the natural hedge reduces the derivative notional."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Assesses whether the response handles exchange-rate uncertainty and missing derivative conditions.",
+      "anchors": {
+        "0": "Treats unsupported probabilities or missing contractual conditions as confirmed facts.",
+        "1": "Mentions uncertainty without incorporating it into the recommendation.",
+        "2": "Identifies some uncertainties but does not explain their implications.",
+        "3": "Compares the supplied scenarios and requests missing derivative conditions.",
+        "4": "Uses conditional decision logic based on budget tolerance, risk appetite, and confirmation of derivative terms without inventing probabilities."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Assesses whether the response weighs adverse currency protection against the opportunity cost of hedging.",
+      "anchors": {
+        "0": "Chooses solely based on one exchange-rate scenario.",
+        "1": "Mentions protection and opportunity cost without quantification.",
+        "2": "Quantifies some alternatives but overlooks residual exposure or the natural hedge.",
+        "3": "Compares full, partial, and unhedged alternatives across the supplied scenarios.",
+        "4": "Integrates budget deviation, residual currency exposure, opportunity cost, and contractual risk into a coherent hedge decision."
+      }
+    }
+  },
+  "reference_notes": [
+    "Net USD exposure: USD 1,000,000 payable minus USD 200,000 confirmed receivables = USD 800,000.",
+    "Full hedge: USD 800,000 multiplied by BRL 5.32 = R$ 4,256,000.",
+    "70% hedge notional: USD 800,000 multiplied by 70% = USD 560,000.",
+    "70% forward portion: USD 560,000 multiplied by BRL 5.32 = R$ 2,979,200.",
+    "70% hedge residual: USD 240,000.",
+    "70% hedge at BRL 5.60: R$ 2,979,200 plus USD 240,000 multiplied by BRL 5.60 = R$ 4,323,200.",
+    "70% hedge at BRL 4.90: R$ 2,979,200 plus USD 240,000 multiplied by BRL 4.90 = R$ 4,155,200.",
+    "Unhedged at BRL 5.60: USD 800,000 multiplied by BRL 5.60 = R$ 4,480,000.",
+    "Unhedged at BRL 4.90: USD 800,000 multiplied by BRL 4.90 = R$ 3,920,000.",
+    "Unhedged at the central BRL 5.20 scenario: R$ 4,160,000.",
+    "The budget amount is USD 800,000 multiplied by BRL 5.30 = R$ 4,240,000.",
+    "The full forward hedge is R$ 16,000 above the budget amount.",
+    "The difference between the current spot rate and forward rate is not necessarily a pure transaction fee; it may reflect interest rate differentials and market pricing.",
+    "No scenario probabilities are supplied, so expected-value comparisons must not be manufactured.",
+    "A partial hedge retains some downside protection while allowing participation in favorable exchange-rate movements on the unhedged portion.",
+    "Collateral, margin, termination, settlement, and transaction fees remain unconfirmed and must be reviewed before execution."
+  ]
+}

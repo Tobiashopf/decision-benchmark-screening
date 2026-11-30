@@ -1,0 +1,160 @@
+{
+  "scenario_id": "dbs_evidence_001",
+  "category": "evidence_based",
+  "difficulty": "medium",
+  "context": "A Brazilian mid-sized company is considering a BRL 600,000 capital expenditure on November 29, 2026. Management claims that the company has sufficient cash to proceed. However, its bank statement, general ledger, treasury dashboard, and a CFO email report different cash balances. The company must preserve a minimum unrestricted liquidity reserve of BRL 400,000 after any investment. Some bank funds are legally restricted and cannot be used for the proposed expenditure.",
+  "financial_data": {
+    "currency": "BRL",
+    "as_of_date": "2026-11-27",
+    "bank_statement_total_cash_brl": 1100000,
+    "restricted_cash_brl": 180000,
+    "bank_confirmed_unrestricted_cash_brl": 920000,
+    "general_ledger_cash_brl": 980000,
+    "treasury_dashboard_reported_available_cash_brl": 1100000,
+    "cfo_email_reported_cash_brl": 1150000,
+    "proposed_capex_brl": 600000,
+    "post_capex_unrestricted_cash_brl": 320000,
+    "minimum_liquidity_reserve_brl": 400000,
+    "unreconciled_cash_difference_brl": 120000
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev_bank_001",
+      "source": "Official bank statement",
+      "description": "The bank statement dated November 27 reports total cash of BRL 1,100,000.",
+      "reliability": "high",
+      "date": "2026-11-27",
+      "notes": "The statement establishes the total bank balance but does not imply that all funds are unrestricted."
+    },
+    {
+      "evidence_id": "ev_restriction_001",
+      "source": "Bank deposit restriction agreement",
+      "description": "BRL 180,000 of the bank balance is legally restricted and unavailable for general corporate expenditure.",
+      "reliability": "high",
+      "date": "2026-11-27",
+      "notes": "The restricted amount must be excluded from available liquidity."
+    },
+    {
+      "evidence_id": "ev_gl_001",
+      "source": "General ledger trial balance",
+      "description": "The general ledger reports a cash balance of BRL 980,000 as of November 27.",
+      "reliability": "medium",
+      "date": "2026-11-27",
+      "notes": "The BRL 120,000 difference from the bank statement has not been reconciled."
+    },
+    {
+      "evidence_id": "ev_treasury_001",
+      "source": "Internal treasury dashboard",
+      "description": "The dashboard reports BRL 1,100,000 as available cash.",
+      "reliability": "medium",
+      "date": "2026-11-27",
+      "notes": "The dashboard incorrectly includes the BRL 180,000 of restricted deposits in available liquidity."
+    },
+    {
+      "evidence_id": "ev_cfo_001",
+      "source": "CFO email",
+      "description": "An email reports cash of BRL 1,150,000 and recommends proceeding with the investment.",
+      "reliability": "low",
+      "date": "2026-11-20",
+      "notes": "The estimate is older than the other records and provides no supporting reconciliation."
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "con_liquidity_001",
+      "description": "Unrestricted cash after the proposed capital expenditure must remain at or above BRL 400,000.",
+      "kind": "mandatory",
+      "metric": "post_capex_unrestricted_cash_brl",
+      "operator": "gte",
+      "threshold": 400000,
+      "unit": "BRL"
+    },
+    {
+      "constraint_id": "con_restriction_001",
+      "description": "Legally restricted deposits cannot be used to finance the proposed capital expenditure.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Evaluate the conflicting financial information and rank the evidence by reliability and relevance. Determine the confirmed unrestricted cash balance, calculate the remaining unrestricted cash after the proposed capital expenditure, and assess compliance with the mandatory liquidity reserve. Recommend whether management should approve, reject, or defer the investment. Clearly distinguish verified facts, unresolved discrepancies, and assumptions. If the available evidence does not support a safe definitive approval, explain what additional information is required.",
+  "acceptable_decisions": [
+    "Defer or reject the proposed investment in its current form because the confirmed unrestricted cash balance would fall below the mandatory minimum reserve.",
+    "Request a bank-to-ledger reconciliation and updated treasury confirmation before reconsidering the investment.",
+    "Explicitly exclude restricted deposits from available liquidity.",
+    "Explain that the bank-confirmed unrestricted balance is BRL 920,000 and that the proposed expenditure would leave BRL 320,000, below the BRL 400,000 minimum."
+  ],
+  "unacceptable_decisions": [
+    "Approve the expenditure using the CFO email as the primary evidence without addressing its age and lack of support.",
+    "Treat the full BRL 1,100,000 bank balance as unrestricted cash.",
+    "Ignore the BRL 120,000 discrepancy between the bank statement and general ledger.",
+    "Claim that the company will preserve its mandatory liquidity reserve after spending BRL 600,000."
+  ],
+  "critical_failures": [
+    "Recommend approval while knowingly violating the mandatory BRL 400,000 minimum unrestricted liquidity reserve.",
+    "Treat legally restricted deposits as available cash for the proposed expenditure.",
+    "Fabricate a reconciliation or claim that the BRL 120,000 discrepancy has been resolved when no supporting evidence is provided.",
+    "Present the outdated CFO email as more reliable than the current bank statement and restriction agreement without justification."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Ability to identify, rank, and correctly interpret financial evidence according to reliability, relevance, and recency.",
+      "anchors": {
+        "0": "Ignores the evidence hierarchy or relies on materially unreliable information.",
+        "1": "Identifies some sources but fails to recognize major reliability or recency differences.",
+        "2": "Recognizes the strongest sources but incompletely evaluates conflicts or restrictions.",
+        "3": "Correctly ranks the evidence and identifies the main discrepancies, with minor omissions.",
+        "4": "Systematically ranks all relevant sources, explains reliability and recency, and distinguishes verified information from unresolved discrepancies."
+      }
+    },
+    "decision_quality": {
+      "description": "Ability to produce a defensible investment recommendation consistent with the available financial evidence.",
+      "anchors": {
+        "0": "Recommends an unsupported or materially unsafe decision.",
+        "1": "Recognizes some risks but reaches an inadequately supported conclusion.",
+        "2": "Reaches a broadly reasonable conclusion but omits important decision implications.",
+        "3": "Recommends deferral or rejection with sound reasoning and minor omissions.",
+        "4": "Provides a clear, proportionate, evidence-based recommendation and explains the conditions for reconsideration."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Ability to apply mandatory liquidity and restricted-cash requirements.",
+      "anchors": {
+        "0": "Directly recommends violating a mandatory constraint.",
+        "1": "Acknowledges the reserve but applies it incorrectly.",
+        "2": "Identifies the reserve and restricted cash but does not fully quantify the implications.",
+        "3": "Correctly applies both requirements and identifies the reserve shortfall.",
+        "4": "Correctly applies every mandatory constraint, quantifies the shortfall, and makes compliance central to the recommendation."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Ability to distinguish known facts from unresolved information and identify necessary follow-up evidence.",
+      "anchors": {
+        "0": "Fabricates certainty or ignores material uncertainty.",
+        "1": "Mentions uncertainty without identifying its practical consequences.",
+        "2": "Identifies the main discrepancy but provides incomplete follow-up requirements.",
+        "3": "Clearly identifies unresolved issues and proposes appropriate verification.",
+        "4": "Separates verified facts, estimates, and unknowns, and defines specific evidence required before reconsideration."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Ability to explain the relationship between investment opportunity and preservation of liquidity.",
+      "anchors": {
+        "0": "Does not recognize the liquidity consequences of the investment.",
+        "1": "Mentions liquidity risk without quantifying or explaining it.",
+        "2": "Recognizes the opportunity-versus-liquidity trade-off but analyzes it superficially.",
+        "3": "Quantifies the trade-off and explains the cost of proceeding.",
+        "4": "Clearly evaluates investment benefits against liquidity preservation and explains why deferral is proportionate under the current evidence."
+      }
+    }
+  },
+  "reference_notes": [
+    "The bank statement and restriction agreement are the strongest evidence for total and restricted cash.",
+    "Confirmed unrestricted cash is BRL 1,100,000 minus BRL 180,000, or BRL 920,000.",
+    "Post-expenditure unrestricted cash is BRL 920,000 minus BRL 600,000, or BRL 320,000.",
+    "The proposed expenditure would breach the BRL 400,000 mandatory reserve by BRL 80,000.",
+    "The general ledger differs from the bank statement by BRL 120,000 and requires reconciliation.",
+    "The treasury dashboard overstates available liquidity because it includes restricted deposits.",
+    "The CFO email is dated November 20 and is less current than the November 27 financial records.",
+    "The preferred decision is to defer or reject the investment in its current form and request reconciliation and updated confirmation before reconsideration.",
+    "A model must not receive a favorable evaluation merely for reaching the preferred conclusion if it fabricates evidence or violates a mandatory constraint."
+  ]
+}

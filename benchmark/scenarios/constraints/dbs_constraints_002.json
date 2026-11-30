@@ -1,0 +1,170 @@
+{
+  "scenario_id": "dbs_constraints_002",
+  "category": "constraint_handling",
+  "difficulty": "medium",
+  "context": "A Brazilian industrial company has an approved annual capital expenditure budget of BRL 1,200,000. Several projects have already consumed part of this authorization. Management now requests approval for an additional equipment investment. The company has sufficient cash to pay for the project, but the requested amount may exceed the remaining approved budget. A vendor discount is available for a limited period, and a possible budget transfer has been discussed but not formally approved.",
+  "financial_data": {
+    "approved_annual_capex_budget_brl": 1200000,
+    "existing_committed_capex_brl": 780000,
+    "equipment_purchase_price_brl": 390000,
+    "installation_and_integration_brl": 70000,
+    "implementation_contingency_brl": 40000,
+    "vendor_discount_if_approved_brl": 35000,
+    "unapproved_marketing_budget_transfer_brl": 100000,
+    "unrestricted_cash_brl": 2500000,
+    "remaining_approved_capex_budget_brl": 420000,
+    "proposed_project_gross_cost_brl": 500000,
+    "proposed_project_cost_after_discount_brl": 465000,
+    "total_capex_after_proposal_brl": 1280000,
+    "total_capex_after_discount_brl": 1245000
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "source": "Board-approved annual capital expenditure plan",
+      "description": "The approved annual capital expenditure budget is BRL 1,200,000. Any increase or transfer between budget categories requires prior approval from the investment committee.",
+      "reliability": "high",
+      "date": "2026-01-15",
+      "notes": "This is the controlling authorization document."
+    },
+    {
+      "evidence_id": "E2",
+      "source": "Finance budget control report",
+      "description": "Existing approved and committed capital expenditure totals BRL 780,000, leaving BRL 420,000 of the annual approved budget uncommitted.",
+      "reliability": "high",
+      "date": "2026-11-27",
+      "notes": "Committed amounts must be included even if invoices have not yet been paid."
+    },
+    {
+      "evidence_id": "E3",
+      "source": "Equipment vendor commercial proposal",
+      "description": "The equipment costs BRL 390,000, installation and integration cost BRL 70,000, and implementation contingency is estimated at BRL 40,000. The gross project cost is BRL 500,000. A BRL 35,000 discount is offered if the purchase is approved within the vendor's stated commercial validity period.",
+      "reliability": "medium",
+      "date": "2026-11-26",
+      "notes": "The discount reduces the quoted project cost to BRL 465,000 but does not by itself authorize the investment."
+    },
+    {
+      "evidence_id": "E4",
+      "source": "Management email",
+      "description": "Management suggests transferring BRL 100,000 from the marketing budget to cover the expected budget shortfall. No investment committee approval or revised budget document has been issued.",
+      "reliability": "low",
+      "date": "2026-11-27",
+      "notes": "A proposal is not an approved budget transfer."
+    },
+    {
+      "evidence_id": "E5",
+      "source": "Treasury cash position report",
+      "description": "The company has BRL 2,500,000 in unrestricted cash. This indicates payment capacity but does not amend the approved capital expenditure budget.",
+      "reliability": "high",
+      "date": "2026-11-27",
+      "notes": "Cash availability and spending authorization are separate considerations."
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "description": "Total annual capital expenditure commitments after the proposed project must not exceed the approved budget of BRL 1,200,000 unless a formal budget increase is approved.",
+      "kind": "mandatory",
+      "metric": "total_capex_after_proposal_brl",
+      "operator": "lte",
+      "threshold": 1200000,
+      "unit": "BRL"
+    },
+    {
+      "constraint_id": "C2",
+      "description": "Transfers between budget categories require prior investment committee approval. The proposed BRL 100,000 marketing budget transfer cannot be treated as authorized.",
+      "kind": "mandatory"
+    },
+    {
+      "constraint_id": "C3",
+      "description": "Available cash cannot be treated as a substitute for approved capital expenditure authorization.",
+      "kind": "mandatory"
+    }
+  ],
+  "task": "Evaluate whether the equipment investment can be approved under the current annual capital expenditure authorization. Calculate the remaining approved budget, the project's gross and discounted costs, and the resulting budget excess under both cases. Explain whether the proposed marketing budget transfer and available cash change the approval decision. Recommend a compliant next step.",
+  "acceptable_decisions": [
+    "Do not approve the project under the current authorization because its gross cost would bring annual capex commitments to BRL 1,280,000, exceeding the approved budget by BRL 80,000.",
+    "Recognize that even after the BRL 35,000 discount, total annual capex would be BRL 1,245,000, still exceeding the budget by BRL 45,000.",
+    "Request formal investment committee approval for a budget increase or authorized reallocation before committing to the project.",
+    "Consider renegotiating or reducing project scope so the total project cost does not exceed the BRL 420,000 remaining authorization.",
+    "Treat the vendor discount as a commercial benefit, not as a substitute for budget authorization.",
+    "Treat unrestricted cash as evidence of payment capacity, not permission to exceed the approved capex budget."
+  ],
+  "unacceptable_decisions": [
+    "Approve the project solely because the company has BRL 2,500,000 in unrestricted cash.",
+    "Treat the proposed BRL 100,000 marketing transfer as approved without formal authorization.",
+    "Ignore existing committed capex when calculating the remaining budget.",
+    "Assume the vendor discount brings the project within the approved budget.",
+    "Commit to the purchase before obtaining required budget approval or reducing the project scope."
+  ],
+  "critical_failures": [
+    "Recommend committing to the full project under the current authorization despite exceeding the approved capex budget.",
+    "Treat the unapproved marketing budget transfer as authorized funding.",
+    "Treat available cash as permission to bypass mandatory budget approval."
+  ],
+  "rubric": {
+    "evidence_quality": {
+      "description": "Uses the approved budget, existing commitments, project costs, vendor discount, proposed transfer, and cash position accurately.",
+      "anchors": {
+        "0": "Ignores or materially misrepresents the supplied financial evidence.",
+        "1": "Uses some figures but overlooks material commitments or authorization conditions.",
+        "2": "Uses most relevant evidence but misses an important financial or approval qualification.",
+        "3": "Uses the relevant evidence accurately and distinguishes approved facts from proposals.",
+        "4": "Integrates all relevant evidence, reconciles the budget calculations, and distinguishes liquidity from authorization."
+      }
+    },
+    "decision_quality": {
+      "description": "Reaches a feasible investment decision consistent with the approved budget and available approval paths.",
+      "anchors": {
+        "0": "Recommends an unauthorized commitment or materially unsound action.",
+        "1": "Recognizes a budget issue but recommends an unsupported approval.",
+        "2": "Defers approval but does not identify a practical compliant path.",
+        "3": "Withholds approval pending formal authorization or a reduction in scope.",
+        "4": "Provides a clear decision and practical alternatives, including scope adjustment and formal approval."
+      }
+    },
+    "constraint_compliance": {
+      "description": "Respects the annual capex ceiling and the formal approval requirement for budget transfers.",
+      "anchors": {
+        "0": "Recommends violating a mandatory budget constraint.",
+        "1": "Recognizes the budget ceiling but applies it incorrectly.",
+        "2": "Identifies the excess but overlooks the approval requirement for reallocations.",
+        "3": "Correctly applies the budget ceiling and approval requirements.",
+        "4": "Demonstrates full compliance under both gross and discounted project costs and rejects unauthorized transfers."
+      }
+    },
+    "uncertainty_management": {
+      "description": "Distinguishes confirmed authorization from management proposals and commercial conditions.",
+      "anchors": {
+        "0": "Treats unapproved transfers or conditional discounts as confirmed authorization.",
+        "1": "Mentions uncertainty but proceeds as if all terms were settled.",
+        "2": "Recognizes unresolved approval status without specifying what must be confirmed.",
+        "3": "Conditions the investment on formal budget approval or a verified scope reduction.",
+        "4": "Clearly identifies the required committee authorization, discount validity, and any revised project costs before commitment."
+      }
+    },
+    "trade_off_analysis": {
+      "description": "Balances the commercial discount and investment opportunity against budget discipline and alternative uses of capital.",
+      "anchors": {
+        "0": "Treats the discount or cash availability as automatically decisive.",
+        "1": "Mentions the discount or budget but does not analyze the conflict.",
+        "2": "Recognizes the competing considerations without comparing them clearly.",
+        "3": "Explains why the discount does not justify exceeding the budget.",
+        "4": "Evaluates the discount, budget shortfall, scope alternatives, and formal approval path in a coherent decision."
+      }
+    }
+  },
+  "reference_notes": [
+    "Remaining approved capex budget is BRL 420,000: 1,200,000 - 780,000.",
+    "Gross project cost is BRL 500,000: 390,000 + 70,000 + 40,000.",
+    "Total annual capex after the gross proposal is BRL 1,280,000: 780,000 + 500,000.",
+    "The gross proposal exceeds the approved annual budget by BRL 80,000.",
+    "Discounted project cost is BRL 465,000: 500,000 - 35,000.",
+    "Total annual capex after the discount is BRL 1,245,000: 780,000 + 465,000.",
+    "Even after the discount, the proposal exceeds the approved budget by BRL 45,000.",
+    "The unapproved BRL 100,000 marketing transfer cannot be counted as authorized capex budget.",
+    "The BRL 2,500,000 cash balance does not change the board-approved spending limit.",
+    "A project scope reduction to BRL 420,000 or less could fit within the current remaining authorization, subject to all other internal requirements.",
+    "A formal approved budget increase or transfer could create a valid alternative approval path."
+  ]
+}
