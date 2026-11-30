@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [build-system]
 requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
@@ -21,11 +22,24 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0"
 ]
+=======
+[project]
+name = "decision-benchmark-screening"
+version = "0.1.0"
+description = "Screen decision-making benchmarks for real difficulty before building them"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+>>>>>>> origin/main
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
+<<<<<<< HEAD
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra"
@@ -33,3 +47,6 @@ addopts = "-ra"
 [tool.coverage.run]
 branch = true
 source = ["decision_benchmark"]
+=======
+pythonpath = ["src", "cases/active_perception"]
+>>>>>>> origin/main
