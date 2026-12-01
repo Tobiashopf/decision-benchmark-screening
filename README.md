@@ -1,5 +1,7 @@
 # Is your decision benchmark actually hard?
 
+[![Tests](https://github.com/Tobiashopf/decision-benchmark-screening/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Tobiashopf/decision-benchmark-screening/actions/workflows/tests.yml)
+
 A screening harness for evaluation tasks aimed at autonomous decision-making
 agents. You point it at a candidate design, it builds the strongest cheap
 attacker you give it, and it tells you whether the design discriminates — before
@@ -184,12 +186,14 @@ Implement `SequentialCase` — belief state, actions, outcome distribution,
 terminal value, and a score under hidden truth — and every generic attacker
 works on your problem without you writing one.
 
+See the [case authoring guide](docs/authoring-cases.md) for the full contract, leakage checks, and verdict interpretation.
+
 ## Running it
 
 ```bash
-python -m pip install numpy
-python cases/active_perception/run.py 90      # ~8 minutes; use 1200 for the full result
+python -m pip install -e ".[dev]"
 python -m pytest tests -q
+python cases/active_perception/run.py 90      # ~8 minutes; use 1200 for the full result
 ```
 
 Pure NumPy, no GPU, no services. The cases are small by design: if a mechanism
